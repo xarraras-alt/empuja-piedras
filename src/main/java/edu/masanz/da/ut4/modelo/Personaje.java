@@ -26,5 +26,4 @@ public class Personaje {
         this.columna = columna;
     }
 
-
 }
