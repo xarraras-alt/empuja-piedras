@@ -10,6 +10,8 @@ public class Personaje {
         this.columna = columna;
     }
 
+    // region getters and setters
+
     public int getFila() {
         return fila;
     }
@@ -25,5 +27,7 @@ public class Personaje {
     public void setColumna(int columna) {
         this.columna = columna;
     }
+
+    // endregion
 
 }
