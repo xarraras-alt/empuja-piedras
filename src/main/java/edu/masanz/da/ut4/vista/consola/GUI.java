@@ -9,15 +9,16 @@ public class GUI {
     }
 
     public static void mostrarMenu() {
-        System.out.println("MENU DE ACCIONES:");
-        System.out.println("W -> Moverse hacia arriba");
-        System.out.println("A -> Moverse hacia la izquierda");
-        System.out.println("S -> Moverse hacia abajo");
-        System.out.println("D -> Moverse hacia la derecha");
-        System.out.println("0 -> Salir");
+        System.out.println("Opciones disponibles: ");
+        System.out.println("\tW. Mover arriba");
+        System.out.println("\tA. Mover izquierda");
+        System.out.println("\tS. Mover abajo");
+        System.out.println("\tD. Mover derecha");
+        System.out.println("\t0. Salir");
     }
 
     public static void mostrarCasilla(String simbolo) {
+        System.out.print("[" + simbolo + "]");
     }
 
     public static void nuevaLinea() {
@@ -31,6 +32,11 @@ public class GUI {
     public static String pedirAccion() {
         System.out.println("Introduce una acción: ");
         Scanner scanner = new Scanner(System.in);
-        return null;
+        String accion = scanner.nextLine();
+        if (accion.isBlank()) {
+            return "0";
+        }
+        return accion.toUpperCase();
     }
+
 }
