@@ -71,7 +71,7 @@ public class Nivel {
     }
 
     public boolean estaTerminada() {
-        return false;
+        return true;
     }
 
     public boolean mover(String accion) {
