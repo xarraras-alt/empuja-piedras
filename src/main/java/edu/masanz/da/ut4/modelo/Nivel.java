@@ -71,6 +71,13 @@ public class Nivel {
     }
 
     public boolean estaTerminada() {
+        for (int fila = 0; fila < getFilas(); fila++) {
+            for (int columna = 0; columna < getColumnas(); columna++) {
+                if (Const.PIEDRA.equals(obtenerCasilla(fila, columna))) {
+                    return false;
+                }
+            }
+        }
         return true;
     }
 
@@ -85,7 +92,7 @@ public class Nivel {
     }
 
     public String getTitulo() {
-        return null;
+        return titulo;
     }
 
     public void reiniciar() {
@@ -95,10 +102,10 @@ public class Nivel {
     }
 
     public int getNumNivel() {
-        return 0;
+        return numNivel;
     }
 
     public String getNivelInicial() {
-        return null;
+        return nivelInicial;
     }
 }
