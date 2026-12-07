@@ -85,20 +85,64 @@ public class Nivel {
         if (accion == null || estaTerminada()) {
             return false;
         }
-        if (!(accion == "W" && accion == "A" && accion == "S" && accion == "D")) {
-            return false;
-        }
+        accion = accion.trim().toUpperCase();
+        int direccionFila;
+        int direccionColumna;
         switch (accion) {
             case "W":
-
+                direccionFila = -1;
+                direccionColumna = 0;
+                break;
             case "A":
-
+                direccionFila = 0;
+                direccionColumna = -1;
+                break;
             case "S":
-
+                direccionFila = 1;
+                direccionColumna = 0;
+                break;
             case "D":
-
+                direccionFila = 0;
+                direccionColumna = 1;
+                break;
+            default:
+                return false;
         }
-        return true;
+
+        int fila = personaje.getFila();
+        int columna = personaje.getColumna();
+        int filaDestino = fila + direccionFila;
+        int columnaDestino = columna + direccionColumna;
+        String casillaDestino = obtenerCasilla(filaDestino, columnaDestino);
+
+        if (Const.LIBRE.equals(casillaDestino)) {
+            moverPersonaje(fila, columna, filaDestino, columnaDestino);
+            return true;
+        }
+
+        if (Const.PIEDRA.equals(casillaDestino)) {
+            int filaDespues = filaDestino + direccionFila;
+            int columnaDespues = columnaDestino + direccionColumna;
+            String casillaDespues = obtenerCasilla(filaDespues, columnaDespues);
+            if (Const.LIBRE.equals(casillaDespues)) {
+                modificarCasilla(filaDespues, columnaDespues, Const.PIEDRA);
+            } else if (Const.DESTINO.equals(casillaDespues)) {
+                modificarCasilla(filaDespues, columnaDespues, Const.COLOCADA);
+            } else {
+                return false;
+            }
+            moverPersonaje(fila, columna, filaDestino, columnaDestino);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void moverPersonaje(int fila, int columna, int filaDestino, int columnaDestino) {
+        modificarCasilla(filaDestino, columnaDestino, Const.JUGADOR);
+        modificarCasilla(fila, columna, Const.LIBRE);
+        personaje.setFila(filaDestino);
+        personaje.setColumna(columnaDestino);
     }
 
     public void mostrarMapa() {
