@@ -1,8 +1,8 @@
-# 4.16 Proyecto integrador UT1–UT4: EmpujaPiedras
+# 🪨 4.16 Proyecto integrador UT1–UT4: EmpujaPiedras
 
 Construye un juego en el que un personaje empuja piedras hasta colocarlas en sus destinos. Implementa el modelo y la versión de consola para que también funcionen con la interfaz JavaFX proporcionada.
 
-## Punto de partida
+## 🚀 Punto de partida
 
 Nombre del proyecto del ejercicio: `EmpujaPiedras`.
 
@@ -19,7 +19,7 @@ El resto de las clases se entrega vacío o con sus métodos sin implementar: `GU
 
 La base incluye las firmas y compila con JDK 25. Los métodos con retorno contienen únicamente `0`, `false` o `null`, según corresponda; los constructores y métodos `void` están vacíos. Debes declarar los atributos necesarios y completar la lógica para que el juego funcione.
 
-## Reglas del juego
+## 📜 Reglas del juego
 
 - El tablero tiene filas y columnas. Las coordenadas empiezan en cero y se expresan siempre como `(fila, columna)`.
 - `W` mueve arriba, `A` a la izquierda, `S` abajo y `D` a la derecha. Cada acción intenta avanzar una casilla.
@@ -43,7 +43,7 @@ Los símbolos están definidos en `Const`. Su significado es:
 | `*` | `Const.COLOCADA` | Piedra colocada en un destino. |
 | `+` | `Const.SUPERPUESTO` | Constante disponible, sin intervención en las reglas de movimiento de esta versión. |
 
-## Organización y responsabilidades
+## 🏗️ Organización y responsabilidades
 
 El paquete base es `edu.masanz.da.ut4`. Debes implementar estas cinco clases:
 
@@ -59,7 +59,7 @@ El tablero se conserva como un `String` con saltos de línea. Las piedras y los 
 
 Las dos interfaces utilizan el mismo `Nivel`. La vista gráfica consulta sus casillas y solicita movimientos; no debes duplicar las reglas en JavaFX. `Nivel` también dispone de métodos para mostrar el mapa y gestionar acciones de consola mediante `GUI`.
 
-## GUI: entrada y salida de consola
+## 💻 GUI: entrada y salida de consola
 
 Todos sus métodos son estáticos. La entrada se comparte mediante un `Scanner`. Implementa:
 
@@ -85,13 +85,13 @@ Opciones disponibles:
 
 La consola utiliza este menú de movimiento y salida. Reiniciar y avanzar de nivel son controles de la interfaz gráfica.
 
-## Personaje: posición actual
+## 🧍 Personaje: posición actual
 
 La clase contiene dos atributos privados de tipo `int`: `fila` y `columna`. Implementa el constructor `Personaje(int fila, int columna)` y los métodos `getFila()`, `setFila(int fila)`, `getColumna()` y `setColumna(int columna)`.
 
 El constructor establece las coordenadas recibidas; los accesores permiten consultar y actualizar cada una. El personaje no lee del teclado ni dibuja el tablero. Su posición inicial para el reinicio se obtiene del texto inicial del nivel.
 
-## Nivel: estado y consultas
+## 🗺️ Nivel: estado y consultas
 
 El estado incluye `titulo`, `numNivel`, `nivelInicial`, `nivelActual` y una referencia a `Personaje`. Tanto el tablero inicial como el actual son cadenas con una fila por línea.
 
@@ -109,7 +109,7 @@ El estado incluye `titulo`, `numNivel`, `nivelInicial`, `nivelActual` y una refe
 
 Las coordenadas de casilla siempre son `(fila, columna)`. En los tres escenarios dados, el personaje comienza en la fila 2, columna 1; su posición se obtiene del símbolo `J` y no debe fijarse de antemano.
 
-## Nivel: acciones y presentación
+## 🎮 Nivel: acciones y presentación
 
 | Método | Comportamiento |
 | --- | --- |
@@ -121,10 +121,9 @@ Las coordenadas de casilla siempre son `(fila, columna)`. En los tres escenarios
 
 No se pide llevar contadores de movimientos o empujes. La representación procede directamente del tablero actual: no se superpone una `J` al dibujar sobre un terreno separado.
 
-## Util y formato de los escenarios
+## 🛠️ Util y formato de los escenarios
 
-`Const.NIVELES` reúne los tres escenarios. Cada bloque empieza por un título y continúa con las filas del tablero. La línea `---` separa dos escenarios y no se coloca después del último. Las filas utilizan puntos para las casillas libres y terminan en `
-`.
+`Const.NIVELES` reúne los tres escenarios. Cada bloque empieza por un título y continúa con las filas del tablero. La línea `---` separa dos escenarios y no se coloca después del último. Las filas utilizan puntos para las casillas libres y terminan en `\n`.
 
 Implementa estos métodos estáticos de `Util`:
 
@@ -152,7 +151,7 @@ Primer empuje
 
 El título no forma parte del tablero que se entrega al constructor de `Nivel`. Al reiniciar debe recuperarse ese tablero original. El cambio de escenario utiliza otro bloque de la misma constante.
 
-## MainConsola y funcionamiento de la partida
+## ▶️ MainConsola y funcionamiento de la partida
 
 Implementa `public static void main(String[] args)` en `MainConsola`. Debe mostrar el título, crear el nivel, presentar el menú y dibujar el estado inicial. Después solicita acciones hasta que se elija `0` o el nivel esté terminado. Tras cada acción distinta de `0`, gestiona su resultado y vuelve a mostrar el mapa, también cuando no se ha podido mover.
 
@@ -181,7 +180,7 @@ Opciones disponibles:
 Introduce una acción:
 ```
 
-## Integración con JavaFX
+## 🖥️ Integración con JavaFX
 
 Ejecuta el método `main` de `edu.masanz.da.ut4.app.MainJavaFX` desde IntelliJ IDEA. Las clases de la interfaz gráfica se entregan completas y no deben modificarse.
 
@@ -193,7 +192,7 @@ Ejecuta el método `main` de `edu.masanz.da.ut4.app.MainJavaFX` desde IntelliJ I
 
 La presentación gráfica distingue el personaje en azul, las piedras sin colocar en gris, los destinos con un aro rosa y las piedras colocadas en verde. Debes proporcionar los símbolos correctos desde `Nivel` para que la vista los dibuje.
 
-## Ejemplos y comprobaciones
+## ✅ Ejemplos y comprobaciones
 
 En *Primer empuje*, dos acciones `D` consecutivas empujan la piedra hasta el destino. Estos son extractos de la fila 2 del tablero, no pantallas completas:
 
@@ -227,7 +226,7 @@ A continuación se muestra el mapa completo. Un movimiento bloqueado no añade u
 | Pasar del escenario 0 al 1 y del 1 al 2. | Se actualizan título, número, ambos textos y personaje dentro del objeto `Nivel` utilizado. |
 | Crear dos niveles a partir de la misma constante. | Mover o reiniciar uno no modifica el estado del otro. |
 
-## Entrega y revisión
+## 📦 Entrega y revisión
 
 Entrega el proyecto con las cinco clases completadas y las cuatro clases proporcionadas sin modificar. Revisa los tres escenarios y comprueba el comportamiento tanto en consola como en JavaFX.
 
