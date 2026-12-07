@@ -1,6 +1,8 @@
 package edu.masanz.da.ut4.modelo;
 
 import edu.masanz.da.ut4.conf.Const;
+import edu.masanz.da.ut4.utilidades.Util;
+import edu.masanz.da.ut4.vista.consola.GUI;
 
 public class Nivel {
 
@@ -146,9 +148,35 @@ public class Nivel {
     }
 
     public void mostrarMapa() {
+        GUI.nuevaLinea();
+        for (int fila = 0; fila < getFilas(); fila++) {
+            for (int columna = 0; columna < getColumnas(); columna++) {
+                GUI.mostrarCasilla(obtenerCasilla(fila, columna));
+            }
+            GUI.nuevaLinea();
+        }
     }
 
     public void gestionarAccion(String accion) {
+        if (accion == null) {
+            System.out.println("Accion no disponible");
+        }
+        accion = accion.trim().toUpperCase();
+        switch (accion) {
+            case "W":
+            case "A":
+            case "S":
+            case "D":
+                if (mover(accion)) {
+                    GUI.mostrarMensaje("Te has desplazado a la fila " + personaje.getFila() + ", columna "
+                            + personaje.getColumna() + ".");
+                }
+                break;
+            case "0":
+                break;
+            default:
+                GUI.mostrarMensaje("Acción no válida: " + accion);
+        }
     }
 
     public String getTitulo() {
@@ -156,9 +184,17 @@ public class Nivel {
     }
 
     public void reiniciar() {
+        nivelActual = nivelInicial;
+        personaje = buscarPersonaje();
     }
 
     public void siguienteNivel() {
+        Nivel siguiente = Util.generarNivel(numNivel + 1);
+        this.titulo = siguiente.getTitulo();
+        this.numNivel = siguiente.getNumNivel();
+        this.nivelInicial = siguiente.getNivelInicial();
+        this.nivelActual = siguiente.nivelActual;
+        this.personaje = siguiente.personaje;
     }
 
     public int getNumNivel() {
