@@ -82,7 +82,23 @@ public class Nivel {
     }
 
     public boolean mover(String accion) {
-        return false;
+        if (accion == null || estaTerminada()) {
+            return false;
+        }
+        if (!(accion == "W" && accion == "A" && accion == "S" && accion == "D")) {
+            return false;
+        }
+        switch (accion) {
+            case "W":
+
+            case "A":
+
+            case "S":
+
+            case "D":
+
+        }
+        return true;
     }
 
     public void mostrarMapa() {
