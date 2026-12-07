@@ -30,7 +30,7 @@ public class GUI {
     }
 
     public static String pedirAccion() {
-        System.out.println("Introduce una acción: ");
+        System.out.print("Introduce una acción: ");
         Scanner scanner = new Scanner(System.in);
         String accion = scanner.nextLine();
         if (accion.isBlank()) {

@@ -8,8 +8,6 @@ public class Util {
     private static final String SEPARADOR = "\n---\n";
 
     public static Nivel generarNivel(int n) {
-        // obtiene el título y el tablero del escenario solicitado y crea un Nivel con el número recibido.
-        // La numeración interna empieza en cero.
         try {
             int idxDesde = inicioNivel(n);
             int idxHasta = finNivel(n);
@@ -35,8 +33,12 @@ public class Util {
     }
 
     private static int finNivel(int n) {
-        if (n == 0) { return Const.NIVELES.indexOf("---"); }
-        if (n == getTotalNiveles() - 1) { return Const.NIVELES.length(); }
+        if (n == 0) {
+            return Const.NIVELES.indexOf("---");
+        }
+        if (n == getTotalNiveles() - 1) {
+            return Const.NIVELES.length();
+        }
         return inicioNivel(n + 1) - 4;
     }
 
