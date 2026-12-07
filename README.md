@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # 🪨 4.16 Proyecto integrador UT1–UT4: EmpujaPiedras
+=======
+# Proyecto integrador UT4: EmpujaPiedras
+>>>>>>> df9cab88dd81adcce64d2c577ff61db43fa81954
 
 Construye un juego en el que un personaje empuja piedras hasta colocarlas en sus destinos. Implementa el modelo y la versión de consola para que también funcionen con la interfaz JavaFX proporcionada.
 
@@ -225,6 +229,7 @@ A continuación se muestra el mapa completo. Un movimiento bloqueado no añade u
 | Completar un escenario y reiniciarlo. | Se recuperan el tablero y la posición iniciales; el título y el número se conservan. |
 | Pasar del escenario 0 al 1 y del 1 al 2. | Se actualizan título, número, ambos textos y personaje dentro del objeto `Nivel` utilizado. |
 | Crear dos niveles a partir de la misma constante. | Mover o reiniciar uno no modifica el estado del otro. |
+<<<<<<< HEAD
 
 ## 📦 Entrega y revisión
 
@@ -233,3 +238,5 @@ Entrega el proyecto con las cinco clases completadas y las cuatro clases proporc
 Documenta con Javadoc los métodos que implementes y prepara una comprobación de movimiento válido, un empuje, un rechazo, la finalización y el reinicio. El código debe ser legible y utilizar las constantes disponibles para los símbolos del tablero.
 
 Si entregas un ZIP, excluye `target`, clases compiladas y carpetas del IDE.
+=======
+>>>>>>> df9cab88dd81adcce64d2c577ff61db43fa81954
