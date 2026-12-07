@@ -1,5 +1,5 @@
 # 🪨 Proyecto integrador UT4: EmpujaPiedras
-=======
+
 Construye un juego en el que un personaje empuja piedras hasta colocarlas en sus destinos. Implementa el modelo y la versión de consola para que también funcionen con la interfaz JavaFX proporcionada.
 
 ## 🚀 Punto de partida
